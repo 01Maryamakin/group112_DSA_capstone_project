@@ -23,3 +23,7 @@ models:
       +materialized: view
     marts:
       +materialized: table
+
+vars:
+  revenue_statuses: ['completed', 'shipped']
+  report_timezone: 'Africa/Lagos'
