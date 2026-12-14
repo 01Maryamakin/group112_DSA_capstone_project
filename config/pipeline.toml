@@ -1,0 +1,44 @@
+# Pipeline settings; passwords stay in .env
+
+[pipeline]
+source_schema = "shop"
+target_schema = "staging"
+chunk_size = 1000
+max_retries = 3
+retry_wait_seconds = 5
+lookback_minutes = 10  # overlap for late commits
+
+# Load order: children before parents
+
+[[tables]]
+name = "order_items"
+mode = "incremental"
+cursor = "updated_at"
+
+[[tables]]
+name = "payments"
+mode = "incremental"
+cursor = "updated_at"
+
+[[tables]]
+name = "orders"
+mode = "incremental"
+cursor = "updated_at"
+
+[[tables]]
+name = "addresses"
+mode = "incremental"
+cursor = "updated_at"
+
+[[tables]]
+name = "customers"
+mode = "incremental"
+cursor = "updated_at"
+
+[[tables]]
+name = "products"
+mode = "full"
+
+[[tables]]
+name = "categories"
+mode = "full"
