@@ -3,3 +3,5 @@
 logs/
 __pycache__/
 capstone_venv/
+.user.yml
+.user.yml
